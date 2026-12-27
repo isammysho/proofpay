@@ -575,20 +575,20 @@ The following transactions were produced during the successful Devnet integratio
 
 | Operation | Transaction signature |
 |---|---|
-| Create agreement | `3hZu2eiuQVTjjoXMCBo12571qXsxi7oRurzTp674JKk3cfaqyi3DngqhPEehafzddwHzMLccGx199SfK7mhowqJc` |
-| Submit milestone 1 | `5RGvbYeekRDUmUfpViaNzjHjhj24r8jtLG7AYRAzLrUi39gTCVxkbeVK4K7fUccHTBthJZ8n9kc6iaJ4rkWLEnhJ` |
-| Approve milestone 1 | `2D6oygSwd3jYDM4FJoraSEj1jjzUA93m26piTM3CgvsFkQpLL66pAjmLFnkA8Z9qbrkmD97e5voKr9tAHpNwtgBL` |
-| Submit milestone 2 | `5VuokSTuY5a6fSNnSZZpnCqMYCbEXv5m9tvuginmMxoNnutf8adzCpHaxC2UZ4qNU2MxyPn1bi9RnZ6cNU3XhBzF` |
-| Claim milestone 2 | `md3zqsjeHWgoECu6kJYJSYX5SeSEHzVYmWmhhWCcvud93RQHHt5ojgYUCt7cMHeUCgYP4BjkakhMh5m8aen7rRG` |
-| Refund milestone 3 | `3V2gNTJXGmeyivbDsgxSerJ5fejLxkxSq1XTeY6rUPUy6ZAzCraSwRDz2DY1UJqF9JXD5h2NS8kjS6YhS56dznkm` |
+| Create agreement | `27UWhaMDicbkSSgAjwQwTYu161Ff6xDt8bEVFwqiUTWyhxhnY2NK5DhwPwBr76nzXPdumsENsnQ5CT9QjumkN4cz` |
+| Submit milestone 1 | `4qKRMG2yK3w2xTAFmYVXUopd9ZAY9yqXXaz6D2mqT7vwu4LcZ5hKwkqfbWoR8Z7ngBWr4eFYUvaMDHik1zsmpk2c` |
+| Approve milestone 1 | `4gwo6iWubEp6ubErke2iZCZYzN8nKMR4Ssrg6usk1dttWeCRYy5GN2tWfPhHwNG6PXPUe7T8Gbh89QHkh7u6uDqC` |
+| Submit milestone 2 | `4Jjx5TQehx8x6bFAf12ym8mfHfwZXQs8Q6YUnLFJ3BEcaXA4aN7YfSLNDGsmydExbnuW1SR2WZCDWrh9afnVB5cN` |
+| Claim milestone 2 | `2RQDPTNpBKpTYydh3fA6RKrdzMJWWwNY5nfrqx4jdzXHAiqsf9nZuojeenGYq1xBmw4TDaMC9pjVU3HpT6EYDZry` |
+| Refund milestone 3 | `4pHjFg27R2dTZUADu8VU76ysdRVsCYKB5LdEaAbRUpKropJxtWoNRkiAtz6asviV1ZTByQr5B3GMsw3oxoYYE9RZ` |
 
-[View the agreement creation transaction](https://explorer.solana.com/tx/3hZu2eiuQVTjjoXMCBo12571qXsxi7oRurzTp674JKk3cfaqyi3DngqhPEehafzddwHzMLccGx199SfK7mhowqJc?cluster=devnet)
+[View the agreement creation transaction](https://explorer.solana.com/tx/27UWhaMDicbkSSgAjwQwTYu161Ff6xDt8bEVFwqiUTWyhxhnY2NK5DhwPwBr76nzXPdumsENsnQ5CT9QjumkN4cz?cluster=devnet)
 
-[View the milestone approval transaction](https://explorer.solana.com/tx/2D6oygSwd3jYDM4FJoraSEj1jjzUA93m26piTM3CgvsFkQpLL66pAjmLFnkA8Z9qbrkmD97e5voKr9tAHpNwtgBL?cluster=devnet)
+[View the milestone approval transaction](https://explorer.solana.com/tx/4gwo6iWubEp6ubErke2iZCZYzN8nKMR4Ssrg6usk1dttWeCRYy5GN2tWfPhHwNG6PXPUe7T8Gbh89QHkh7u6uDqC?cluster=devnet)
 
-[View the freelancer claim transaction](https://explorer.solana.com/tx/md3zqsjeHWgoECu6kJYJSYX5SeSEHzVYmWmhhWCcvud93RQHHt5ojgYUCt7cMHeUCgYP4BjkakhMh5m8aen7rRG?cluster=devnet)
+[View the freelancer claim transaction](https://explorer.solana.com/tx/2RQDPTNpBKpTYydh3fA6RKrdzMJWWwNY5nfrqx4jdzXHAiqsf9nZuojeenGYq1xBmw4TDaMC9pjVU3HpT6EYDZry?cluster=devnet)
 
-[View the client refund transaction](https://explorer.solana.com/tx/3V2gNTJXGmeyivbDsgxSerJ5fejLxkxSq1XTeY6rUPUy6ZAzCraSwRDz2DY1UJqF9JXD5h2NS8kjS6YhS56dznkm?cluster=devnet)
+[View the client refund transaction](https://explorer.solana.com/tx/4pHjFg27R2dTZUADu8VU76ysdRVsCYKB5LdEaAbRUpKropJxtWoNRkiAtz6asviV1ZTByQr5B3GMsw3oxoYYE9RZ?cluster=devnet)
 
 ## 16. Limitations and Future Work
 
