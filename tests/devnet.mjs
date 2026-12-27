@@ -2,7 +2,7 @@ import { createRequire } from 'node:module';
 import { Client } from '../client/dist/index.js';
 
 const sdkRequire = createRequire(
-  '/home/samdev/projects/Qora/packages/sdk/package.json'
+  new URL('../../Qora/packages/sdk/package.json', import.meta.url)
 );
 const kit = sdkRequire('@solana/kit');
 
