@@ -1,0 +1,24 @@
+# Secrets and wallet keypairs
+.env
+.env.*
+!.env.example
+**/*keypair*.json
+**/*-keypair.json
+**/wallet-keypair.json
+*.pem
+*.key
+
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Generated client output
+client/dist/
+
+# Rust and compiler build artifacts
+**/target/
+**/.cargo/
+
+# Local tooling
+.DS_Store
+*.log
