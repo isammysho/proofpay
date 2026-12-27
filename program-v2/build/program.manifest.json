@@ -1,0 +1,52 @@
+{
+  "artifact": {
+    "bytes": 166416,
+    "file": "program.so",
+    "sha256": "7b609e3d6a302f95c12ce645224543d2ecc842e77d4599226a9aef1dd9d6be84"
+  },
+  "backend": "rust-solana",
+  "buildTimeMs": 4091,
+  "compiler": {
+    "name": "qora",
+    "version": "0.1.0"
+  },
+  "generated": {
+    "Cargo.lock": {
+      "bytes": 68617,
+      "sha256": "ba21d1ba81a1fb78b36c7fdcdd62eeb2371db0c64e8c3e5c122253fd67957b84"
+    },
+    "Cargo.toml": {
+      "bytes": 436,
+      "sha256": "9594896383487aeb8b1f14d0f35fb9d1a1b13600f8fff91402b95056c021d681"
+    },
+    "src/lib.rs": {
+      "bytes": 84160,
+      "sha256": "30fb9cc35b944b9d646220350877f4a54c8527d5dbcb64b9cbe358659953568c"
+    },
+    "src/runtime.rs": {
+      "bytes": 27934,
+      "sha256": "eab917497deb83ae457d06cc79883df79de231fd20b3336365c675ce9e38b629"
+    },
+    "src/stdlib.rs": {
+      "bytes": 18001,
+      "sha256": "a92991d7a265da22110372677f00228bb044984f446c8681ecdd7b5ce82bb259"
+    }
+  },
+  "idl": {
+    "file": "program.idl.json",
+    "sha256": "32643ecbbbe932a44dc20e26d2e260342cdc8e0b7b738d8a55665a11eab2d8b0"
+  },
+  "idlVersion": 2,
+  "manifestVersion": 1,
+  "optimization": null,
+  "optimizationMode": "baseline",
+  "platformCompiler": "rustc 1.95.0-dev (ae660768a 2026-08-17)",
+  "program": "ProofPay",
+  "route": "platform-tools",
+  "sbfArchitecture": "v3",
+  "source": {
+    "file": "proofpay.qora",
+    "sha256": "3a6fdb29fdae72fd7ccfec00545a99615a779f2ee28e8d4b6654f71e9befbe98"
+  },
+  "target": "sbpfv3-solana-solana"
+}

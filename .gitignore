@@ -22,3 +22,7 @@ client/dist/
 # Local tooling
 .DS_Store
 *.log
+
+# ProofPay V2 temporary build output
+program-v2/build/target/
+program-v2/build/generated/
