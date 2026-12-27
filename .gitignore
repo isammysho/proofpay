@@ -26,3 +26,6 @@ client/dist/
 # ProofPay V2 temporary build output
 program-v2/build/target/
 program-v2/build/generated/
+
+# Never commit Devnet wallet secrets
+/devnet-tests/wallets/

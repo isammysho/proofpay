@@ -1,0 +1,74 @@
+{
+  "network": "Solana Devnet",
+  "programId": "BjxrZRbu6RQJjGbRyJya9nHjyCYSFHHjYPfWEYvzEV4v",
+  "tests": [
+    {
+      "name": "Create funded V2 agreement",
+      "status": "PASS",
+      "signature": "5pWULztvrCb2RXoi6f5GuvJqsfN8BhNNsKLPGbGD3udtusCaZ9Houjtrjpp4CoreMdVUzMmNt3X5WZSiU4dbRtUR"
+    },
+    {
+      "name": "Submit delivery for milestone 1",
+      "status": "PASS",
+      "signature": "2rA1GJ4wv3sWUukvk3toprQQGmzF5b8jEM1XjUcK3ZKDbMybnSvS6Fj14AboF5om9wu22r8UfKw3UKTrHTj8WtAK"
+    },
+    {
+      "name": "Reject duplicate milestone delivery",
+      "status": "PASS",
+      "signature": null
+    },
+    {
+      "name": "Open milestone 1 dispute",
+      "status": "PASS",
+      "signature": "4ybXffRYtZmyhSybt3obBV4EmwRaXNrmMueifkJGxuNfm892eRN8pfAMj2gMZ6CeJrMVhEWHdroczF4Lr5AaaUNi"
+    },
+    {
+      "name": "Submit dispute evidence (client)",
+      "status": "PASS",
+      "signature": "4tpjUFQsQy13455j4TMHizsPxumk6WnwpC3GXYz9rQih3cq763DUTpXwgfR7JPXzR5WdxW83RCVdwXudUi54tYKm"
+    },
+    {
+      "name": "Submit dispute evidence (freelancer)",
+      "status": "PASS",
+      "signature": "3TeBP5eBHPdk1vQpQRrjvHUkFfPNFVHZe8BEX9wdwzhwetx6s6ywHTY1J3Jd9ycHCZysJMq6bYebAYv8ukJjoyTN"
+    },
+    {
+      "name": "Arbitrator resolves dispute in freelancer favour",
+      "status": "PASS",
+      "signature": "2zZXhmZ76bPFjuMo5pPX9dmATGdJziLAE5rG9QoS8qtuCGTeQgu2eddyi7rgb5Xd9ajLYNNaqPkJSgUzuZwf9Zcz"
+    },
+    {
+      "name": "Submit delivery for milestone 2",
+      "status": "PASS",
+      "signature": "3CFPv7c6YgNBebe6LJipwR57LRp7xed7J7WfzZ3MAysLgxMfEZVQjXphQE6C7ec2rqEyuNSrUDsX3oKFRYRpSWLJ"
+    },
+    {
+      "name": "Client approves milestone 2",
+      "status": "PASS",
+      "signature": "36WBabD6V2LbWLxv1QufMxrLEErnBF6964ADFRcw43KLbZX52RAKkUm4ph3nEhuyh6TBnb55zFGUijgVmiqKaA29"
+    },
+    {
+      "name": "Submit delivery for milestone 3",
+      "status": "PASS",
+      "signature": "5SL4JtpqFvnMTcskaEWk22sPJxuocYGnoWAFE5MiU7bcVCucVfwCbGhth9HL3Uk5tSUSvyqwDA3o8mYYYeHEVMdd"
+    },
+    {
+      "name": "Freelancer claims milestone 3",
+      "status": "PASS",
+      "signature": "3mYupgSsybTuwB42vonwdfz4kCfKKHHpdfGFp6bUtyYcheeJ9xFEC9dkT9dsn5GpdANq8TKxH2K5k2UoCuYjFdnT"
+    },
+    {
+      "name": "Create funded V2 agreement",
+      "status": "PASS",
+      "signature": "Gp9oxUHNoRMYfW6bZEnVLBHEueuaqRCTafdy9WWwd4R1MT3SeBDa3kB5arw2QsJjXqMZ5YssA1EDovJYp18f7RU"
+    },
+    {
+      "name": "Client refunds expired milestone 1",
+      "status": "PASS",
+      "signature": "3Jx9KREN1mCXZpRiZiPqmcRvSqWmi9JymAmz918bXPE4SaeukENWwtyKQDQdXbaJzxamqXUY3kh1L9ejnz4t1qwv"
+    }
+  ],
+  "startedAt": "2026-12-27T22:26:46.339Z",
+  "finishedAt": "2026-12-27T22:31:03.533Z",
+  "result": "ALL DEVNET TESTS PASSED"
+}
