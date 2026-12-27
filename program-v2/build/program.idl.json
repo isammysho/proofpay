@@ -1,0 +1,2073 @@
+{
+  "compiler": "qora",
+  "constants": [],
+  "encoding": "fixed-width-little-endian",
+  "enums": [
+    {
+      "error": true,
+      "errorBase": 1024,
+      "name": "ProofPayError",
+      "variants": [
+        "InvalidAmount",
+        "InvalidDeadline",
+        "InvalidFreelancer",
+        "Unauthorized",
+        "AlreadySubmitted",
+        "AlreadySettled",
+        "DeliveryExpired",
+        "ReviewExpired",
+        "InvalidReceipt",
+        "InvalidMilestone",
+        "InsufficientFunding"
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "discriminator": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "name": "create_agreement",
+      "opcode": 0,
+      "params": [
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": true,
+          "isSigner": true,
+          "isWritable": true,
+          "name": "client",
+          "type": "Mut<Signer>"
+        },
+        {
+          "constraints": {
+            "bump": {
+              "kind": "argument",
+              "name": "bump"
+            },
+            "canonicalBump": true,
+            "initialize": true,
+            "owner": {
+              "kind": "programId"
+            },
+            "payer": "client",
+            "rentExempt": true,
+            "seeds": [
+              {
+                "kind": "literal",
+                "type": "string",
+                "value": "proofpay"
+              },
+              {
+                "account": "client",
+                "kind": "key"
+              },
+              {
+                "kind": "argument",
+                "name": "nonce"
+              }
+            ]
+          },
+          "executable": false,
+          "isAccount": true,
+          "isSigner": false,
+          "isWritable": true,
+          "name": "agreement",
+          "type": "Init<PDA<Agreement>>"
+        },
+        {
+          "constraints": {
+            "systemProgram": true
+          },
+          "executable": true,
+          "isAccount": true,
+          "isSigner": false,
+          "isWritable": false,
+          "name": "system",
+          "type": "SystemProgram"
+        },
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": false,
+          "isSigner": false,
+          "isWritable": false,
+          "name": "freelancer",
+          "type": "Address"
+        },
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": false,
+          "isSigner": false,
+          "isWritable": false,
+          "name": "nonce",
+          "type": "u64"
+        },
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": false,
+          "isSigner": false,
+          "isWritable": false,
+          "name": "amount_1",
+          "type": "u64"
+        },
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": false,
+          "isSigner": false,
+          "isWritable": false,
+          "name": "amount_2",
+          "type": "u64"
+        },
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": false,
+          "isSigner": false,
+          "isWritable": false,
+          "name": "amount_3",
+          "type": "u64"
+        },
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": false,
+          "isSigner": false,
+          "isWritable": false,
+          "name": "deadline_1",
+          "type": "u64"
+        },
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": false,
+          "isSigner": false,
+          "isWritable": false,
+          "name": "deadline_2",
+          "type": "u64"
+        },
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": false,
+          "isSigner": false,
+          "isWritable": false,
+          "name": "deadline_3",
+          "type": "u64"
+        },
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": false,
+          "isSigner": false,
+          "isWritable": false,
+          "name": "review_deadline_1",
+          "type": "u64"
+        },
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": false,
+          "isSigner": false,
+          "isWritable": false,
+          "name": "review_deadline_2",
+          "type": "u64"
+        },
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": false,
+          "isSigner": false,
+          "isWritable": false,
+          "name": "review_deadline_3",
+          "type": "u64"
+        },
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": false,
+          "isSigner": false,
+          "isWritable": false,
+          "name": "bump",
+          "type": "u8"
+        }
+      ]
+    },
+    {
+      "discriminator": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "name": "submit_delivery",
+      "opcode": 1,
+      "params": [
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": true,
+          "isSigner": true,
+          "isWritable": false,
+          "name": "freelancer",
+          "type": "Signer"
+        },
+        {
+          "constraints": {
+            "bump": {
+              "kind": "argument",
+              "name": "bump"
+            },
+            "canonicalBump": true,
+            "hasOne": [
+              {
+                "account": "freelancer",
+                "field": "freelancer"
+              }
+            ],
+            "initialize": false,
+            "owner": {
+              "kind": "programId"
+            },
+            "rentExempt": true,
+            "seeds": [
+              {
+                "kind": "literal",
+                "type": "string",
+                "value": "proofpay"
+              },
+              {
+                "kind": "argument",
+                "name": "client"
+              },
+              {
+                "kind": "argument",
+                "name": "nonce"
+              }
+            ]
+          },
+          "executable": false,
+          "isAccount": true,
+          "isSigner": false,
+          "isWritable": true,
+          "name": "agreement",
+          "type": "Mut<PDA<Agreement>>"
+        },
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": false,
+          "isSigner": false,
+          "isWritable": false,
+          "name": "client",
+          "type": "Address"
+        },
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": false,
+          "isSigner": false,
+          "isWritable": false,
+          "name": "nonce",
+          "type": "u64"
+        },
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": false,
+          "isSigner": false,
+          "isWritable": false,
+          "name": "milestone",
+          "type": "u8"
+        },
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": false,
+          "isSigner": false,
+          "isWritable": false,
+          "name": "receipt",
+          "type": "Bytes<32>"
+        },
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": false,
+          "isSigner": false,
+          "isWritable": false,
+          "name": "bump",
+          "type": "u8"
+        }
+      ]
+    },
+    {
+      "discriminator": [
+        2,
+        0,
+        0,
+        0
+      ],
+      "name": "approve_milestone",
+      "opcode": 2,
+      "params": [
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": true,
+          "isSigner": true,
+          "isWritable": false,
+          "name": "client",
+          "type": "Signer"
+        },
+        {
+          "constraints": {
+            "bump": {
+              "kind": "argument",
+              "name": "bump"
+            },
+            "canonicalBump": true,
+            "hasOne": [
+              {
+                "account": "client",
+                "field": "client"
+              }
+            ],
+            "initialize": false,
+            "owner": {
+              "kind": "programId"
+            },
+            "rentExempt": true,
+            "seeds": [
+              {
+                "kind": "literal",
+                "type": "string",
+                "value": "proofpay"
+              },
+              {
+                "account": "client",
+                "kind": "key"
+              },
+              {
+                "kind": "argument",
+                "name": "nonce"
+              }
+            ]
+          },
+          "executable": false,
+          "isAccount": true,
+          "isSigner": false,
+          "isWritable": true,
+          "name": "agreement",
+          "type": "Mut<PDA<Agreement>>"
+        },
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": true,
+          "isSigner": false,
+          "isWritable": true,
+          "name": "freelancer",
+          "type": "Mut<Recipient>"
+        },
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": false,
+          "isSigner": false,
+          "isWritable": false,
+          "name": "nonce",
+          "type": "u64"
+        },
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": false,
+          "isSigner": false,
+          "isWritable": false,
+          "name": "milestone",
+          "type": "u8"
+        },
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": false,
+          "isSigner": false,
+          "isWritable": false,
+          "name": "bump",
+          "type": "u8"
+        }
+      ]
+    },
+    {
+      "discriminator": [
+        3,
+        0,
+        0,
+        0
+      ],
+      "name": "claim_milestone",
+      "opcode": 3,
+      "params": [
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": true,
+          "isSigner": false,
+          "isWritable": true,
+          "name": "freelancer",
+          "type": "Mut<Recipient>"
+        },
+        {
+          "constraints": {
+            "bump": {
+              "kind": "argument",
+              "name": "bump"
+            },
+            "canonicalBump": true,
+            "hasOne": [
+              {
+                "account": "freelancer",
+                "field": "freelancer"
+              }
+            ],
+            "initialize": false,
+            "owner": {
+              "kind": "programId"
+            },
+            "rentExempt": true,
+            "seeds": [
+              {
+                "kind": "literal",
+                "type": "string",
+                "value": "proofpay"
+              },
+              {
+                "kind": "argument",
+                "name": "client"
+              },
+              {
+                "kind": "argument",
+                "name": "nonce"
+              }
+            ]
+          },
+          "executable": false,
+          "isAccount": true,
+          "isSigner": false,
+          "isWritable": true,
+          "name": "agreement",
+          "type": "Mut<PDA<Agreement>>"
+        },
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": false,
+          "isSigner": false,
+          "isWritable": false,
+          "name": "client",
+          "type": "Address"
+        },
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": false,
+          "isSigner": false,
+          "isWritable": false,
+          "name": "nonce",
+          "type": "u64"
+        },
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": false,
+          "isSigner": false,
+          "isWritable": false,
+          "name": "milestone",
+          "type": "u8"
+        },
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": false,
+          "isSigner": false,
+          "isWritable": false,
+          "name": "bump",
+          "type": "u8"
+        }
+      ]
+    },
+    {
+      "discriminator": [
+        4,
+        0,
+        0,
+        0
+      ],
+      "name": "refund_milestone",
+      "opcode": 4,
+      "params": [
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": true,
+          "isSigner": false,
+          "isWritable": true,
+          "name": "client",
+          "type": "Mut<Recipient>"
+        },
+        {
+          "constraints": {
+            "bump": {
+              "kind": "argument",
+              "name": "bump"
+            },
+            "canonicalBump": true,
+            "hasOne": [
+              {
+                "account": "client",
+                "field": "client"
+              }
+            ],
+            "initialize": false,
+            "owner": {
+              "kind": "programId"
+            },
+            "rentExempt": true,
+            "seeds": [
+              {
+                "kind": "literal",
+                "type": "string",
+                "value": "proofpay"
+              },
+              {
+                "account": "client",
+                "kind": "key"
+              },
+              {
+                "kind": "argument",
+                "name": "nonce"
+              }
+            ]
+          },
+          "executable": false,
+          "isAccount": true,
+          "isSigner": false,
+          "isWritable": true,
+          "name": "agreement",
+          "type": "Mut<PDA<Agreement>>"
+        },
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": false,
+          "isSigner": false,
+          "isWritable": false,
+          "name": "freelancer",
+          "type": "Address"
+        },
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": false,
+          "isSigner": false,
+          "isWritable": false,
+          "name": "nonce",
+          "type": "u64"
+        },
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": false,
+          "isSigner": false,
+          "isWritable": false,
+          "name": "milestone",
+          "type": "u8"
+        },
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": false,
+          "isSigner": false,
+          "isWritable": false,
+          "name": "bump",
+          "type": "u8"
+        }
+      ]
+    },
+    {
+      "discriminator": [
+        5,
+        0,
+        0,
+        0
+      ],
+      "name": "create_agreement_v2",
+      "opcode": 5,
+      "params": [
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": true,
+          "isSigner": true,
+          "isWritable": true,
+          "name": "client",
+          "type": "Mut<Signer>"
+        },
+        {
+          "constraints": {
+            "bump": {
+              "kind": "argument",
+              "name": "bump"
+            },
+            "canonicalBump": true,
+            "initialize": true,
+            "owner": {
+              "kind": "programId"
+            },
+            "payer": "client",
+            "rentExempt": true,
+            "seeds": [
+              {
+                "kind": "literal",
+                "type": "string",
+                "value": "proofpay-v2"
+              },
+              {
+                "account": "client",
+                "kind": "key"
+              },
+              {
+                "kind": "argument",
+                "name": "nonce"
+              }
+            ]
+          },
+          "executable": false,
+          "isAccount": true,
+          "isSigner": false,
+          "isWritable": true,
+          "name": "agreement",
+          "type": "Init<PDA<AgreementV2>>"
+        },
+        {
+          "constraints": {
+            "systemProgram": true
+          },
+          "executable": true,
+          "isAccount": true,
+          "isSigner": false,
+          "isWritable": false,
+          "name": "system",
+          "type": "SystemProgram"
+        },
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": false,
+          "isSigner": false,
+          "isWritable": false,
+          "name": "freelancer",
+          "type": "Address"
+        },
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": false,
+          "isSigner": false,
+          "isWritable": false,
+          "name": "arbitrator",
+          "type": "Address"
+        },
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": false,
+          "isSigner": false,
+          "isWritable": false,
+          "name": "nonce",
+          "type": "u64"
+        },
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": false,
+          "isSigner": false,
+          "isWritable": false,
+          "name": "amount_1",
+          "type": "u64"
+        },
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": false,
+          "isSigner": false,
+          "isWritable": false,
+          "name": "amount_2",
+          "type": "u64"
+        },
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": false,
+          "isSigner": false,
+          "isWritable": false,
+          "name": "amount_3",
+          "type": "u64"
+        },
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": false,
+          "isSigner": false,
+          "isWritable": false,
+          "name": "deadline_1",
+          "type": "u64"
+        },
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": false,
+          "isSigner": false,
+          "isWritable": false,
+          "name": "deadline_2",
+          "type": "u64"
+        },
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": false,
+          "isSigner": false,
+          "isWritable": false,
+          "name": "deadline_3",
+          "type": "u64"
+        },
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": false,
+          "isSigner": false,
+          "isWritable": false,
+          "name": "review_deadline_1",
+          "type": "u64"
+        },
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": false,
+          "isSigner": false,
+          "isWritable": false,
+          "name": "review_deadline_2",
+          "type": "u64"
+        },
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": false,
+          "isSigner": false,
+          "isWritable": false,
+          "name": "review_deadline_3",
+          "type": "u64"
+        },
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": false,
+          "isSigner": false,
+          "isWritable": false,
+          "name": "bump",
+          "type": "u8"
+        }
+      ]
+    },
+    {
+      "discriminator": [
+        6,
+        0,
+        0,
+        0
+      ],
+      "name": "submit_delivery_v2",
+      "opcode": 6,
+      "params": [
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": true,
+          "isSigner": true,
+          "isWritable": false,
+          "name": "freelancer",
+          "type": "Signer"
+        },
+        {
+          "constraints": {
+            "bump": {
+              "kind": "argument",
+              "name": "bump"
+            },
+            "canonicalBump": true,
+            "hasOne": [
+              {
+                "account": "freelancer",
+                "field": "freelancer"
+              }
+            ],
+            "initialize": false,
+            "owner": {
+              "kind": "programId"
+            },
+            "rentExempt": true,
+            "seeds": [
+              {
+                "kind": "literal",
+                "type": "string",
+                "value": "proofpay-v2"
+              },
+              {
+                "kind": "argument",
+                "name": "client"
+              },
+              {
+                "kind": "argument",
+                "name": "nonce"
+              }
+            ]
+          },
+          "executable": false,
+          "isAccount": true,
+          "isSigner": false,
+          "isWritable": true,
+          "name": "agreement",
+          "type": "Mut<PDA<AgreementV2>>"
+        },
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": false,
+          "isSigner": false,
+          "isWritable": false,
+          "name": "client",
+          "type": "Address"
+        },
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": false,
+          "isSigner": false,
+          "isWritable": false,
+          "name": "nonce",
+          "type": "u64"
+        },
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": false,
+          "isSigner": false,
+          "isWritable": false,
+          "name": "milestone",
+          "type": "u8"
+        },
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": false,
+          "isSigner": false,
+          "isWritable": false,
+          "name": "receipt",
+          "type": "Bytes<32>"
+        },
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": false,
+          "isSigner": false,
+          "isWritable": false,
+          "name": "bump",
+          "type": "u8"
+        }
+      ]
+    },
+    {
+      "discriminator": [
+        7,
+        0,
+        0,
+        0
+      ],
+      "name": "open_dispute_v2",
+      "opcode": 7,
+      "params": [
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": true,
+          "isSigner": true,
+          "isWritable": false,
+          "name": "party",
+          "type": "Signer"
+        },
+        {
+          "constraints": {
+            "bump": {
+              "kind": "argument",
+              "name": "bump"
+            },
+            "canonicalBump": true,
+            "initialize": false,
+            "owner": {
+              "kind": "programId"
+            },
+            "rentExempt": true,
+            "seeds": [
+              {
+                "kind": "literal",
+                "type": "string",
+                "value": "proofpay-v2"
+              },
+              {
+                "kind": "argument",
+                "name": "client"
+              },
+              {
+                "kind": "argument",
+                "name": "nonce"
+              }
+            ]
+          },
+          "executable": false,
+          "isAccount": true,
+          "isSigner": false,
+          "isWritable": true,
+          "name": "agreement",
+          "type": "Mut<PDA<AgreementV2>>"
+        },
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": false,
+          "isSigner": false,
+          "isWritable": false,
+          "name": "client",
+          "type": "Address"
+        },
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": false,
+          "isSigner": false,
+          "isWritable": false,
+          "name": "nonce",
+          "type": "u64"
+        },
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": false,
+          "isSigner": false,
+          "isWritable": false,
+          "name": "milestone",
+          "type": "u8"
+        },
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": false,
+          "isSigner": false,
+          "isWritable": false,
+          "name": "bump",
+          "type": "u8"
+        }
+      ]
+    },
+    {
+      "discriminator": [
+        8,
+        0,
+        0,
+        0
+      ],
+      "name": "submit_evidence_v2",
+      "opcode": 8,
+      "params": [
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": true,
+          "isSigner": true,
+          "isWritable": false,
+          "name": "party",
+          "type": "Signer"
+        },
+        {
+          "constraints": {
+            "bump": {
+              "kind": "argument",
+              "name": "bump"
+            },
+            "canonicalBump": true,
+            "initialize": false,
+            "owner": {
+              "kind": "programId"
+            },
+            "rentExempt": true,
+            "seeds": [
+              {
+                "kind": "literal",
+                "type": "string",
+                "value": "proofpay-v2"
+              },
+              {
+                "kind": "argument",
+                "name": "client"
+              },
+              {
+                "kind": "argument",
+                "name": "nonce"
+              }
+            ]
+          },
+          "executable": false,
+          "isAccount": true,
+          "isSigner": false,
+          "isWritable": true,
+          "name": "agreement",
+          "type": "Mut<PDA<AgreementV2>>"
+        },
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": false,
+          "isSigner": false,
+          "isWritable": false,
+          "name": "client",
+          "type": "Address"
+        },
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": false,
+          "isSigner": false,
+          "isWritable": false,
+          "name": "nonce",
+          "type": "u64"
+        },
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": false,
+          "isSigner": false,
+          "isWritable": false,
+          "name": "milestone",
+          "type": "u8"
+        },
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": false,
+          "isSigner": false,
+          "isWritable": false,
+          "name": "evidence_hash",
+          "type": "Bytes<32>"
+        },
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": false,
+          "isSigner": false,
+          "isWritable": false,
+          "name": "bump",
+          "type": "u8"
+        }
+      ]
+    },
+    {
+      "discriminator": [
+        9,
+        0,
+        0,
+        0
+      ],
+      "name": "resolve_dispute_v2",
+      "opcode": 9,
+      "params": [
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": true,
+          "isSigner": true,
+          "isWritable": false,
+          "name": "arbitrator",
+          "type": "Signer"
+        },
+        {
+          "constraints": {
+            "bump": {
+              "kind": "argument",
+              "name": "bump"
+            },
+            "canonicalBump": true,
+            "initialize": false,
+            "owner": {
+              "kind": "programId"
+            },
+            "rentExempt": true,
+            "seeds": [
+              {
+                "kind": "literal",
+                "type": "string",
+                "value": "proofpay-v2"
+              },
+              {
+                "kind": "argument",
+                "name": "client"
+              },
+              {
+                "kind": "argument",
+                "name": "nonce"
+              }
+            ]
+          },
+          "executable": false,
+          "isAccount": true,
+          "isSigner": false,
+          "isWritable": true,
+          "name": "agreement",
+          "type": "Mut<PDA<AgreementV2>>"
+        },
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": true,
+          "isSigner": false,
+          "isWritable": true,
+          "name": "recipient",
+          "type": "Mut<Recipient>"
+        },
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": false,
+          "isSigner": false,
+          "isWritable": false,
+          "name": "client",
+          "type": "Address"
+        },
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": false,
+          "isSigner": false,
+          "isWritable": false,
+          "name": "nonce",
+          "type": "u64"
+        },
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": false,
+          "isSigner": false,
+          "isWritable": false,
+          "name": "milestone",
+          "type": "u8"
+        },
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": false,
+          "isSigner": false,
+          "isWritable": false,
+          "name": "outcome",
+          "type": "u8"
+        },
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": false,
+          "isSigner": false,
+          "isWritable": false,
+          "name": "bump",
+          "type": "u8"
+        }
+      ]
+    },
+    {
+      "discriminator": [
+        10,
+        0,
+        0,
+        0
+      ],
+      "name": "approve_milestone_v2",
+      "opcode": 10,
+      "params": [
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": true,
+          "isSigner": true,
+          "isWritable": false,
+          "name": "client",
+          "type": "Signer"
+        },
+        {
+          "constraints": {
+            "bump": {
+              "kind": "argument",
+              "name": "bump"
+            },
+            "canonicalBump": true,
+            "hasOne": [
+              {
+                "account": "client",
+                "field": "client"
+              }
+            ],
+            "initialize": false,
+            "owner": {
+              "kind": "programId"
+            },
+            "rentExempt": true,
+            "seeds": [
+              {
+                "kind": "literal",
+                "type": "string",
+                "value": "proofpay-v2"
+              },
+              {
+                "account": "client",
+                "kind": "key"
+              },
+              {
+                "kind": "argument",
+                "name": "nonce"
+              }
+            ]
+          },
+          "executable": false,
+          "isAccount": true,
+          "isSigner": false,
+          "isWritable": true,
+          "name": "agreement",
+          "type": "Mut<PDA<AgreementV2>>"
+        },
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": true,
+          "isSigner": false,
+          "isWritable": true,
+          "name": "freelancer",
+          "type": "Mut<Recipient>"
+        },
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": false,
+          "isSigner": false,
+          "isWritable": false,
+          "name": "nonce",
+          "type": "u64"
+        },
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": false,
+          "isSigner": false,
+          "isWritable": false,
+          "name": "milestone",
+          "type": "u8"
+        },
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": false,
+          "isSigner": false,
+          "isWritable": false,
+          "name": "bump",
+          "type": "u8"
+        }
+      ]
+    },
+    {
+      "discriminator": [
+        11,
+        0,
+        0,
+        0
+      ],
+      "name": "claim_milestone_v2",
+      "opcode": 11,
+      "params": [
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": true,
+          "isSigner": false,
+          "isWritable": true,
+          "name": "freelancer",
+          "type": "Mut<Recipient>"
+        },
+        {
+          "constraints": {
+            "bump": {
+              "kind": "argument",
+              "name": "bump"
+            },
+            "canonicalBump": true,
+            "hasOne": [
+              {
+                "account": "freelancer",
+                "field": "freelancer"
+              }
+            ],
+            "initialize": false,
+            "owner": {
+              "kind": "programId"
+            },
+            "rentExempt": true,
+            "seeds": [
+              {
+                "kind": "literal",
+                "type": "string",
+                "value": "proofpay-v2"
+              },
+              {
+                "kind": "argument",
+                "name": "client"
+              },
+              {
+                "kind": "argument",
+                "name": "nonce"
+              }
+            ]
+          },
+          "executable": false,
+          "isAccount": true,
+          "isSigner": false,
+          "isWritable": true,
+          "name": "agreement",
+          "type": "Mut<PDA<AgreementV2>>"
+        },
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": false,
+          "isSigner": false,
+          "isWritable": false,
+          "name": "client",
+          "type": "Address"
+        },
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": false,
+          "isSigner": false,
+          "isWritable": false,
+          "name": "nonce",
+          "type": "u64"
+        },
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": false,
+          "isSigner": false,
+          "isWritable": false,
+          "name": "milestone",
+          "type": "u8"
+        },
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": false,
+          "isSigner": false,
+          "isWritable": false,
+          "name": "bump",
+          "type": "u8"
+        }
+      ]
+    },
+    {
+      "discriminator": [
+        12,
+        0,
+        0,
+        0
+      ],
+      "name": "refund_milestone_v2",
+      "opcode": 12,
+      "params": [
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": true,
+          "isSigner": false,
+          "isWritable": true,
+          "name": "client",
+          "type": "Mut<Recipient>"
+        },
+        {
+          "constraints": {
+            "bump": {
+              "kind": "argument",
+              "name": "bump"
+            },
+            "canonicalBump": true,
+            "hasOne": [
+              {
+                "account": "client",
+                "field": "client"
+              }
+            ],
+            "initialize": false,
+            "owner": {
+              "kind": "programId"
+            },
+            "rentExempt": true,
+            "seeds": [
+              {
+                "kind": "literal",
+                "type": "string",
+                "value": "proofpay-v2"
+              },
+              {
+                "account": "client",
+                "kind": "key"
+              },
+              {
+                "kind": "argument",
+                "name": "nonce"
+              }
+            ]
+          },
+          "executable": false,
+          "isAccount": true,
+          "isSigner": false,
+          "isWritable": true,
+          "name": "agreement",
+          "type": "Mut<PDA<AgreementV2>>"
+        },
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": false,
+          "isSigner": false,
+          "isWritable": false,
+          "name": "freelancer",
+          "type": "Address"
+        },
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": false,
+          "isSigner": false,
+          "isWritable": false,
+          "name": "nonce",
+          "type": "u64"
+        },
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": false,
+          "isSigner": false,
+          "isWritable": false,
+          "name": "milestone",
+          "type": "u8"
+        },
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": false,
+          "isSigner": false,
+          "isWritable": false,
+          "name": "bump",
+          "type": "u8"
+        }
+      ]
+    }
+  ],
+  "program": "ProofPay",
+  "records": [
+    {
+      "discriminator": [
+        15,
+        69,
+        33,
+        0,
+        11,
+        114,
+        60,
+        188
+      ],
+      "fields": [
+        {
+          "name": "client",
+          "type": "Address"
+        },
+        {
+          "name": "freelancer",
+          "type": "Address"
+        },
+        {
+          "name": "nonce",
+          "type": "u64"
+        },
+        {
+          "name": "milestone_1_amount",
+          "type": "u64"
+        },
+        {
+          "name": "milestone_2_amount",
+          "type": "u64"
+        },
+        {
+          "name": "milestone_3_amount",
+          "type": "u64"
+        },
+        {
+          "name": "milestone_1_deadline",
+          "type": "u64"
+        },
+        {
+          "name": "milestone_2_deadline",
+          "type": "u64"
+        },
+        {
+          "name": "milestone_3_deadline",
+          "type": "u64"
+        },
+        {
+          "name": "milestone_1_review_deadline",
+          "type": "u64"
+        },
+        {
+          "name": "milestone_2_review_deadline",
+          "type": "u64"
+        },
+        {
+          "name": "milestone_3_review_deadline",
+          "type": "u64"
+        },
+        {
+          "name": "milestone_1_receipt",
+          "type": "Bytes<32>"
+        },
+        {
+          "name": "milestone_2_receipt",
+          "type": "Bytes<32>"
+        },
+        {
+          "name": "milestone_3_receipt",
+          "type": "Bytes<32>"
+        },
+        {
+          "name": "milestone_1_submitted",
+          "type": "bool"
+        },
+        {
+          "name": "milestone_2_submitted",
+          "type": "bool"
+        },
+        {
+          "name": "milestone_3_submitted",
+          "type": "bool"
+        },
+        {
+          "name": "milestone_1_settled",
+          "type": "bool"
+        },
+        {
+          "name": "milestone_2_settled",
+          "type": "bool"
+        },
+        {
+          "name": "milestone_3_settled",
+          "type": "bool"
+        },
+        {
+          "name": "funded_total",
+          "type": "u64"
+        },
+        {
+          "name": "remaining_balance",
+          "type": "u64"
+        }
+      ],
+      "kind": "account",
+      "name": "Agreement",
+      "size": 262,
+      "space": 270,
+      "tag": "13563841569305478415"
+    },
+    {
+      "discriminator": [
+        105,
+        44,
+        22,
+        251,
+        61,
+        141,
+        180,
+        210
+      ],
+      "fields": [
+        {
+          "name": "client",
+          "type": "Address"
+        },
+        {
+          "name": "freelancer",
+          "type": "Address"
+        },
+        {
+          "name": "arbitrator",
+          "type": "Address"
+        },
+        {
+          "name": "nonce",
+          "type": "u64"
+        },
+        {
+          "name": "milestone_1_amount",
+          "type": "u64"
+        },
+        {
+          "name": "milestone_2_amount",
+          "type": "u64"
+        },
+        {
+          "name": "milestone_3_amount",
+          "type": "u64"
+        },
+        {
+          "name": "milestone_1_deadline",
+          "type": "u64"
+        },
+        {
+          "name": "milestone_2_deadline",
+          "type": "u64"
+        },
+        {
+          "name": "milestone_3_deadline",
+          "type": "u64"
+        },
+        {
+          "name": "milestone_1_review_deadline",
+          "type": "u64"
+        },
+        {
+          "name": "milestone_2_review_deadline",
+          "type": "u64"
+        },
+        {
+          "name": "milestone_3_review_deadline",
+          "type": "u64"
+        },
+        {
+          "name": "milestone_1_receipt",
+          "type": "Bytes<32>"
+        },
+        {
+          "name": "milestone_2_receipt",
+          "type": "Bytes<32>"
+        },
+        {
+          "name": "milestone_3_receipt",
+          "type": "Bytes<32>"
+        },
+        {
+          "name": "milestone_1_submitted",
+          "type": "bool"
+        },
+        {
+          "name": "milestone_2_submitted",
+          "type": "bool"
+        },
+        {
+          "name": "milestone_3_submitted",
+          "type": "bool"
+        },
+        {
+          "name": "milestone_1_settled",
+          "type": "bool"
+        },
+        {
+          "name": "milestone_2_settled",
+          "type": "bool"
+        },
+        {
+          "name": "milestone_3_settled",
+          "type": "bool"
+        },
+        {
+          "name": "milestone_1_disputed",
+          "type": "bool"
+        },
+        {
+          "name": "milestone_2_disputed",
+          "type": "bool"
+        },
+        {
+          "name": "milestone_3_disputed",
+          "type": "bool"
+        },
+        {
+          "name": "milestone_1_client_evidence",
+          "type": "Bytes<32>"
+        },
+        {
+          "name": "milestone_2_client_evidence",
+          "type": "Bytes<32>"
+        },
+        {
+          "name": "milestone_3_client_evidence",
+          "type": "Bytes<32>"
+        },
+        {
+          "name": "milestone_1_freelancer_evidence",
+          "type": "Bytes<32>"
+        },
+        {
+          "name": "milestone_2_freelancer_evidence",
+          "type": "Bytes<32>"
+        },
+        {
+          "name": "milestone_3_freelancer_evidence",
+          "type": "Bytes<32>"
+        },
+        {
+          "name": "milestone_1_client_evidence_submitted",
+          "type": "bool"
+        },
+        {
+          "name": "milestone_2_client_evidence_submitted",
+          "type": "bool"
+        },
+        {
+          "name": "milestone_3_client_evidence_submitted",
+          "type": "bool"
+        },
+        {
+          "name": "milestone_1_freelancer_evidence_submitted",
+          "type": "bool"
+        },
+        {
+          "name": "milestone_2_freelancer_evidence_submitted",
+          "type": "bool"
+        },
+        {
+          "name": "milestone_3_freelancer_evidence_submitted",
+          "type": "bool"
+        },
+        {
+          "name": "milestone_1_resolution",
+          "type": "u8"
+        },
+        {
+          "name": "milestone_2_resolution",
+          "type": "u8"
+        },
+        {
+          "name": "milestone_3_resolution",
+          "type": "u8"
+        },
+        {
+          "name": "funded_total",
+          "type": "u64"
+        },
+        {
+          "name": "remaining_balance",
+          "type": "u64"
+        }
+      ],
+      "kind": "account",
+      "name": "AgreementV2",
+      "size": 498,
+      "space": 506,
+      "tag": "15182915541117840489"
+    },
+    {
+      "discriminator": [
+        122,
+        65,
+        30,
+        117,
+        202,
+        182,
+        91,
+        94
+      ],
+      "fields": [
+        {
+          "name": "client",
+          "type": "Address"
+        },
+        {
+          "name": "freelancer",
+          "type": "Address"
+        },
+        {
+          "name": "nonce",
+          "type": "u64"
+        },
+        {
+          "name": "funded_total",
+          "type": "u64"
+        }
+      ],
+      "kind": "event",
+      "name": "AgreementCreated",
+      "size": 80,
+      "space": 88,
+      "tag": "6799229043110461818"
+    },
+    {
+      "discriminator": [
+        208,
+        174,
+        210,
+        122,
+        238,
+        211,
+        144,
+        110
+      ],
+      "fields": [
+        {
+          "name": "milestone",
+          "type": "u8"
+        },
+        {
+          "name": "receipt",
+          "type": "Bytes<32>"
+        }
+      ],
+      "kind": "event",
+      "name": "MilestoneSubmitted",
+      "size": 33,
+      "space": 41,
+      "tag": "7967100762034712272"
+    },
+    {
+      "discriminator": [
+        190,
+        32,
+        109,
+        52,
+        8,
+        123,
+        186,
+        206
+      ],
+      "fields": [
+        {
+          "name": "milestone",
+          "type": "u8"
+        },
+        {
+          "name": "recipient",
+          "type": "Address"
+        },
+        {
+          "name": "amount",
+          "type": "u64"
+        },
+        {
+          "name": "settlement_type",
+          "type": "u8"
+        }
+      ],
+      "kind": "event",
+      "name": "MilestoneSettled",
+      "size": 42,
+      "space": 50,
+      "tag": "14896353992650858686"
+    },
+    {
+      "discriminator": [
+        57,
+        182,
+        186,
+        94,
+        204,
+        210,
+        31,
+        118
+      ],
+      "fields": [
+        {
+          "name": "client",
+          "type": "Address"
+        },
+        {
+          "name": "freelancer",
+          "type": "Address"
+        },
+        {
+          "name": "arbitrator",
+          "type": "Address"
+        },
+        {
+          "name": "nonce",
+          "type": "u64"
+        },
+        {
+          "name": "funded_total",
+          "type": "u64"
+        }
+      ],
+      "kind": "event",
+      "name": "AgreementV2Created",
+      "size": 112,
+      "space": 120,
+      "tag": "8511753595957982777"
+    },
+    {
+      "discriminator": [
+        37,
+        167,
+        193,
+        145,
+        97,
+        242,
+        132,
+        65
+      ],
+      "fields": [
+        {
+          "name": "milestone",
+          "type": "u8"
+        },
+        {
+          "name": "receipt",
+          "type": "Bytes<32>"
+        }
+      ],
+      "kind": "event",
+      "name": "MilestoneV2Submitted",
+      "size": 33,
+      "space": 41,
+      "tag": "4721164810262259493"
+    },
+    {
+      "discriminator": [
+        105,
+        101,
+        63,
+        189,
+        112,
+        32,
+        19,
+        214
+      ],
+      "fields": [
+        {
+          "name": "milestone",
+          "type": "u8"
+        },
+        {
+          "name": "opened_by",
+          "type": "Address"
+        }
+      ],
+      "kind": "event",
+      "name": "DisputeOpenedV2",
+      "size": 33,
+      "space": 41,
+      "tag": "15425708817257555305"
+    },
+    {
+      "discriminator": [
+        65,
+        61,
+        5,
+        198,
+        76,
+        231,
+        95,
+        168
+      ],
+      "fields": [
+        {
+          "name": "milestone",
+          "type": "u8"
+        },
+        {
+          "name": "submitted_by",
+          "type": "Address"
+        },
+        {
+          "name": "evidence_hash",
+          "type": "Bytes<32>"
+        }
+      ],
+      "kind": "event",
+      "name": "EvidenceSubmittedV2",
+      "size": 65,
+      "space": 73,
+      "tag": "12132670238085168449"
+    },
+    {
+      "discriminator": [
+        46,
+        186,
+        230,
+        111,
+        13,
+        207,
+        12,
+        189
+      ],
+      "fields": [
+        {
+          "name": "milestone",
+          "type": "u8"
+        },
+        {
+          "name": "arbitrator",
+          "type": "Address"
+        },
+        {
+          "name": "recipient",
+          "type": "Address"
+        },
+        {
+          "name": "amount",
+          "type": "u64"
+        },
+        {
+          "name": "outcome",
+          "type": "u8"
+        }
+      ],
+      "kind": "event",
+      "name": "DisputeResolvedV2",
+      "size": 74,
+      "space": 82,
+      "tag": "13622490629507824174"
+    }
+  ],
+  "runtimeErrors": [
+    {
+      "code": 1,
+      "name": "Arithmetic"
+    },
+    {
+      "code": 2,
+      "name": "IndexBounds"
+    },
+    {
+      "code": 3,
+      "name": "InvalidAccount"
+    },
+    {
+      "code": 4,
+      "name": "Constraint"
+    }
+  ],
+  "version": 2
+}

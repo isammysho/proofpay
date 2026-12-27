@@ -1,0 +1,266 @@
+program ProofPay {
+    account Agreement {
+        client: Address,
+        freelancer: Address,
+        nonce: u64,
+        milestone_1_amount: u64,
+        milestone_2_amount: u64,
+        milestone_3_amount: u64,
+        milestone_1_deadline: u64,
+        milestone_2_deadline: u64,
+        milestone_3_deadline: u64,
+        milestone_1_review_deadline: u64,
+        milestone_2_review_deadline: u64,
+        milestone_3_review_deadline: u64,
+        milestone_1_receipt: Bytes<32>,
+        milestone_2_receipt: Bytes<32>,
+        milestone_3_receipt: Bytes<32>,
+        milestone_1_submitted: bool,
+        milestone_2_submitted: bool,
+        milestone_3_submitted: bool,
+        milestone_1_settled: bool,
+        milestone_2_settled: bool,
+        milestone_3_settled: bool,
+        funded_total: u64,
+        remaining_balance: u64
+    }
+    error ProofPayError {
+        InvalidAmount,
+        InvalidDeadline,
+        InvalidFreelancer,
+        Unauthorized,
+        AlreadySubmitted,
+        AlreadySettled,
+        DeliveryExpired,
+        ReviewExpired,
+        InvalidReceipt,
+        InvalidMilestone,
+        InsufficientFunding
+    }
+    event AgreementCreated {
+        client: Address,
+        freelancer: Address,
+        nonce: u64,
+        funded_total: u64
+    }
+    event MilestoneSubmitted {
+        milestone: u8,
+        receipt: Bytes<32>
+    }
+    event MilestoneSettled {
+        milestone: u8,
+        recipient: Address,
+        amount: u64,
+        settlement_type: u8
+    }
+    instruction create_agreement(client: Mut<Signer>, agreement: Init<PDA<Agreement>>[payer: client, seeds:["proofpay", client.key, nonce], bump: bump], system: SystemProgram, freelancer: Address, nonce: u64, amount_1: u64, amount_2: u64, amount_3: u64, deadline_1: u64, deadline_2: u64, deadline_3: u64, review_deadline_1: u64, review_deadline_2: u64, review_deadline_3: u64, bump: u8) {
+        require(freelancer != client.key, ProofPayError::InvalidFreelancer);
+        require(amount_1 > 0 && amount_2 > 0 && amount_3 > 0, ProofPayError::InvalidAmount);
+        require(deadline_1 > slot() && deadline_2 > deadline_1 && deadline_3 > deadline_2, ProofPayError::InvalidDeadline);
+        require(review_deadline_1 > deadline_1 && review_deadline_2 > deadline_2 && review_deadline_3 > deadline_3, ProofPayError::InvalidDeadline);
+        let total: u64 = amount_1 + amount_2 + amount_3;
+        agreement.client = client.key;
+        agreement.freelancer = freelancer;
+        agreement.nonce = nonce;
+        agreement.milestone_1_amount = amount_1;
+        agreement.milestone_2_amount = amount_2;
+        agreement.milestone_3_amount = amount_3;
+        agreement.milestone_1_deadline = deadline_1;
+        agreement.milestone_2_deadline = deadline_2;
+        agreement.milestone_3_deadline = deadline_3;
+        agreement.milestone_1_review_deadline = review_deadline_1;
+        agreement.milestone_2_review_deadline = review_deadline_2;
+        agreement.milestone_3_review_deadline = review_deadline_3;
+        agreement.milestone_1_receipt = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+        agreement.milestone_2_receipt = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+        agreement.milestone_3_receipt = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+        agreement.milestone_1_submitted = false;
+        agreement.milestone_2_submitted = false;
+        agreement.milestone_3_submitted = false;
+        agreement.milestone_1_settled = false;
+        agreement.milestone_2_settled = false;
+        agreement.milestone_3_settled = false;
+        agreement.funded_total = total;
+        agreement.remaining_balance = total;
+        system_transfer(client, agreement, total, system);
+        emit AgreementCreated {
+            client: client.key,
+            freelancer: freelancer,
+            nonce: nonce,
+            funded_total: total
+        };
+    }
+    instruction submit_delivery(freelancer: Signer, agreement: Mut<PDA<Agreement>>[seeds:["proofpay", client, nonce], bump: bump, has_one: freelancer], client: Address, nonce: u64, milestone: u8, receipt: Bytes<32>, bump: u8) {
+        require(milestone >= 1 && milestone <= 3, ProofPayError::InvalidMilestone);
+        if (milestone == 1) {
+            require(! agreement.milestone_1_submitted, ProofPayError::AlreadySubmitted);
+            require(! agreement.milestone_1_settled, ProofPayError::AlreadySettled);
+            require(slot() <= agreement.milestone_1_deadline, ProofPayError::DeliveryExpired);
+            agreement.milestone_1_receipt = receipt;
+            agreement.milestone_1_submitted = true;
+            emit MilestoneSubmitted {
+                milestone: 1,
+                receipt: receipt
+            };
+        } else if (milestone == 2) {
+            require(! agreement.milestone_2_submitted, ProofPayError::AlreadySubmitted);
+            require(! agreement.milestone_2_settled, ProofPayError::AlreadySettled);
+            require(slot() <= agreement.milestone_2_deadline, ProofPayError::DeliveryExpired);
+            agreement.milestone_2_receipt = receipt;
+            agreement.milestone_2_submitted = true;
+            emit MilestoneSubmitted {
+                milestone: 2,
+                receipt: receipt
+            };
+        } else {
+            require(! agreement.milestone_3_submitted, ProofPayError::AlreadySubmitted);
+            require(! agreement.milestone_3_settled, ProofPayError::AlreadySettled);
+            require(slot() <= agreement.milestone_3_deadline, ProofPayError::DeliveryExpired);
+            agreement.milestone_3_receipt = receipt;
+            agreement.milestone_3_submitted = true;
+            emit MilestoneSubmitted {
+                milestone: 3,
+                receipt: receipt
+            };
+        }
+    }
+    instruction approve_milestone(client: Signer, agreement: Mut<PDA<Agreement>>[seeds:["proofpay", client.key, nonce], bump: bump, has_one: client], freelancer: Mut<Recipient>, nonce: u64, milestone: u8, bump: u8) {
+        require(milestone >= 1 && milestone <= 3, ProofPayError::InvalidMilestone);
+        require(freelancer.key == agreement.freelancer, ProofPayError::Unauthorized);
+        if (milestone == 1) {
+            require(agreement.milestone_1_submitted, ProofPayError::InvalidReceipt);
+            require(slot() <= agreement.milestone_1_review_deadline, ProofPayError::ReviewExpired);
+            require(! agreement.milestone_1_settled, ProofPayError::AlreadySettled);
+            require(agreement.remaining_balance >= agreement.milestone_1_amount, ProofPayError::InsufficientFunding);
+            agreement.milestone_1_settled = true;
+            agreement.remaining_balance = agreement.remaining_balance - agreement.milestone_1_amount;
+            emit MilestoneSettled {
+                milestone: 1,
+                recipient: freelancer.key,
+                amount: agreement.milestone_1_amount,
+                settlement_type: 1
+            };
+            transfer_lamports(agreement, freelancer, agreement.milestone_1_amount);
+        } else if (milestone == 2) {
+            require(agreement.milestone_2_submitted, ProofPayError::InvalidReceipt);
+            require(slot() <= agreement.milestone_2_review_deadline, ProofPayError::ReviewExpired);
+            require(! agreement.milestone_2_settled, ProofPayError::AlreadySettled);
+            require(agreement.remaining_balance >= agreement.milestone_2_amount, ProofPayError::InsufficientFunding);
+            agreement.milestone_2_settled = true;
+            agreement.remaining_balance = agreement.remaining_balance - agreement.milestone_2_amount;
+            emit MilestoneSettled {
+                milestone: 2,
+                recipient: freelancer.key,
+                amount: agreement.milestone_2_amount,
+                settlement_type: 1
+            };
+            transfer_lamports(agreement, freelancer, agreement.milestone_2_amount);
+        } else {
+            require(agreement.milestone_3_submitted, ProofPayError::InvalidReceipt);
+            require(slot() <= agreement.milestone_3_review_deadline, ProofPayError::ReviewExpired);
+            require(! agreement.milestone_3_settled, ProofPayError::AlreadySettled);
+            require(agreement.remaining_balance >= agreement.milestone_3_amount, ProofPayError::InsufficientFunding);
+            agreement.milestone_3_settled = true;
+            agreement.remaining_balance = agreement.remaining_balance - agreement.milestone_3_amount;
+            emit MilestoneSettled {
+                milestone: 3,
+                recipient: freelancer.key,
+                amount: agreement.milestone_3_amount,
+                settlement_type: 1
+            };
+            transfer_lamports(agreement, freelancer, agreement.milestone_3_amount);
+        }
+    }
+    instruction claim_milestone(freelancer: Mut<Recipient>, agreement: Mut<PDA<Agreement>>[seeds:["proofpay", client, nonce], bump: bump, has_one: freelancer], client: Address, nonce: u64, milestone: u8, bump: u8) {
+        require(milestone >= 1 && milestone <= 3, ProofPayError::InvalidMilestone);
+        if (milestone == 1) {
+            require(agreement.milestone_1_submitted, ProofPayError::InvalidReceipt);
+            require(! agreement.milestone_1_settled, ProofPayError::AlreadySettled);
+            require(slot() > agreement.milestone_1_review_deadline, ProofPayError::ReviewExpired);
+            require(agreement.remaining_balance >= agreement.milestone_1_amount, ProofPayError::InsufficientFunding);
+            agreement.milestone_1_settled = true;
+            agreement.remaining_balance = agreement.remaining_balance - agreement.milestone_1_amount;
+            emit MilestoneSettled {
+                milestone: 1,
+                recipient: freelancer.key,
+                amount: agreement.milestone_1_amount,
+                settlement_type: 2
+            };
+            transfer_lamports(agreement, freelancer, agreement.milestone_1_amount);
+        } else if (milestone == 2) {
+            require(agreement.milestone_2_submitted, ProofPayError::InvalidReceipt);
+            require(! agreement.milestone_2_settled, ProofPayError::AlreadySettled);
+            require(slot() > agreement.milestone_2_review_deadline, ProofPayError::ReviewExpired);
+            require(agreement.remaining_balance >= agreement.milestone_2_amount, ProofPayError::InsufficientFunding);
+            agreement.milestone_2_settled = true;
+            agreement.remaining_balance = agreement.remaining_balance - agreement.milestone_2_amount;
+            emit MilestoneSettled {
+                milestone: 2,
+                recipient: freelancer.key,
+                amount: agreement.milestone_2_amount,
+                settlement_type: 2
+            };
+            transfer_lamports(agreement, freelancer, agreement.milestone_2_amount);
+        } else {
+            require(agreement.milestone_3_submitted, ProofPayError::InvalidReceipt);
+            require(! agreement.milestone_3_settled, ProofPayError::AlreadySettled);
+            require(slot() > agreement.milestone_3_review_deadline, ProofPayError::ReviewExpired);
+            require(agreement.remaining_balance >= agreement.milestone_3_amount, ProofPayError::InsufficientFunding);
+            agreement.milestone_3_settled = true;
+            agreement.remaining_balance = agreement.remaining_balance - agreement.milestone_3_amount;
+            emit MilestoneSettled {
+                milestone: 3,
+                recipient: freelancer.key,
+                amount: agreement.milestone_3_amount,
+                settlement_type: 2
+            };
+            transfer_lamports(agreement, freelancer, agreement.milestone_3_amount);
+        }
+    }
+    instruction refund_milestone(client: Mut<Recipient>, agreement: Mut<PDA<Agreement>>[seeds:["proofpay", client.key, nonce], bump: bump, has_one: client], freelancer: Address, nonce: u64, milestone: u8, bump: u8) {
+        require(milestone >= 1 && milestone <= 3, ProofPayError::InvalidMilestone);
+        if (milestone == 1) {
+            require(! agreement.milestone_1_submitted, ProofPayError::AlreadySubmitted);
+            require(! agreement.milestone_1_settled, ProofPayError::AlreadySettled);
+            require(slot() > agreement.milestone_1_deadline, ProofPayError::DeliveryExpired);
+            require(agreement.remaining_balance >= agreement.milestone_1_amount, ProofPayError::InsufficientFunding);
+            agreement.milestone_1_settled = true;
+            agreement.remaining_balance = agreement.remaining_balance - agreement.milestone_1_amount;
+            emit MilestoneSettled {
+                milestone: 1,
+                recipient: client.key,
+                amount: agreement.milestone_1_amount,
+                settlement_type: 3
+            };
+            transfer_lamports(agreement, client, agreement.milestone_1_amount);
+        } else if (milestone == 2) {
+            require(! agreement.milestone_2_submitted, ProofPayError::AlreadySubmitted);
+            require(! agreement.milestone_2_settled, ProofPayError::AlreadySettled);
+            require(slot() > agreement.milestone_2_deadline, ProofPayError::DeliveryExpired);
+            require(agreement.remaining_balance >= agreement.milestone_2_amount, ProofPayError::InsufficientFunding);
+            agreement.milestone_2_settled = true;
+            agreement.remaining_balance = agreement.remaining_balance - agreement.milestone_2_amount;
+            emit MilestoneSettled {
+                milestone: 2,
+                recipient: client.key,
+                amount: agreement.milestone_2_amount,
+                settlement_type: 3
+            };
+            transfer_lamports(agreement, client, agreement.milestone_2_amount);
+        } else {
+            require(! agreement.milestone_3_submitted, ProofPayError::AlreadySubmitted);
+            require(! agreement.milestone_3_settled, ProofPayError::AlreadySettled);
+            require(slot() > agreement.milestone_3_deadline, ProofPayError::DeliveryExpired);
+            require(agreement.remaining_balance >= agreement.milestone_3_amount, ProofPayError::InsufficientFunding);
+            agreement.milestone_3_settled = true;
+            agreement.remaining_balance = agreement.remaining_balance - agreement.milestone_3_amount;
+            emit MilestoneSettled {
+                milestone: 3,
+                recipient: client.key,
+                amount: agreement.milestone_3_amount,
+                settlement_type: 3
+            };
+            transfer_lamports(agreement, client, agreement.milestone_3_amount);
+        }
+    }
+}
